@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Descomprimir
-        run: unzip -o magia-mod-v*.zip
+        run: |
+          unzip -o magia-mod-v*.zip
+          sed -i 's/14.23.5.2860/14.23.5.2847/' magia/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
